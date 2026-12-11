@@ -3,8 +3,8 @@
 App **solo para consultar** el catálogo de diseños: búsqueda por código o por tema, vista ampliada y compartir un diseño por WhatsApp (solo la imagen con su código). No hace pedidos (desde la versión 2.0.0).
 
 ## Instalar en la computadora (Windows)
-Ejecute `dist\CatalogoSublimacion-Instalador-2.3.0.exe` (crea ícono en el Escritorio).
-También está `dist\CatalogoSublimacion-Portable-2.3.0.exe`, que se abre sin instalar (sirve para llevar en una memoria USB).
+Ejecute `dist\CatalogoSublimacion-Instalador-2.4.0.exe` (crea ícono en el Escritorio).
+También está `dist\CatalogoSublimacion-Portable-2.4.0.exe`, que se abre sin instalar (sirve para llevar en una memoria USB).
 
 ## Celulares iPhone y Android: enlace publicado (recomendado)
 **https://dsolismendez23-design.github.io/catalogo-sublimacion/**
@@ -48,8 +48,8 @@ Las miniaturas que ya se vieron quedan guardadas en la computadora y cargan más
   - si solo tiene categorías (ej. FLORES Y HOJAS TROPICALES → ALMOHADONES, FLORES, HOJAS TROPICALES), se ven esas categorías y no diseños;
   - si tiene categorías y también diseños propios (ej. HOJAS TROPICALES), arriba salen las categorías (COLECCION 2025, COLECCION 2026) y debajo sus diseños;
   - si no tiene categorías, se ven sus diseños.
-  Para volver, toque un nombre de la ruta de arriba (ej. *Todos › FLORES Y HOJAS TROPICALES*). Al buscar por código o palabra se ven directamente los diseños de todo el tema elegido.
-- Toque una imagen para verla grande. Con las flechas ‹ › pasa a la siguiente, y **Ver original** la abre en Drive.
+  La ruta (ej. *Todos › ANIMADOS › BRUSH*) queda fija arriba aunque deslice hacia abajo. Para volver use el botón **‹ Atrás** (o el gesto atrás del celular), o toque un nombre de la ruta. Al buscar por código o palabra se ven directamente los diseños de todo el tema elegido.
+- Toque una imagen para verla grande; **‹ Atrás** (arriba a la izquierda) la cierra. Con las flechas ‹ › pasa a la siguiente, y **Ver original** la abre en Drive.
 
 ## Compartir un diseño por WhatsApp
 En la vista grande, presione **Compartir por WhatsApp**. Se comparte **solo la imagen**, con una franja morada abajo que dice **"Código ####"**, más el texto "Código ####". No se manda ningún enlace a la página.

@@ -155,7 +155,9 @@ $('#arbol').addEventListener('click', (e) => {
   if (e.target.closest('[data-flecha]') && clave) {
     abiertos.has(clave) ? abiertos.delete(clave) : abiertos.add(clave);
   } else {
+    const cambia = !mismaRuta(ruta, filtroRuta);
     filtroRuta = ruta;
+    if (cambia) recordar();
     if (clave) abiertos.add(clave);
     buscar();
     if (angosta()) cerrarPaneles();
@@ -168,8 +170,30 @@ function cerrarPaneles() { document.body.classList.remove('ver-temas'); }
 $('#btnTemas').onclick = () => document.body.classList.add('ver-temas');
 document.querySelectorAll('[data-cerrar-panel]').forEach((b) => b.addEventListener('click', cerrarPaneles));
 
-function elegirTema(ruta) {
+// ---------- Historial: botón Atrás y el gesto "atrás" del celular ----------
+// Cada tema abierto y cada diseño ampliado es una "página"; Atrás vuelve a la anterior sin salir de la app.
+let pasos = 0;
+const mismaRuta = (a, b) => a.join('') === b.join('');
+function recordar(extra = {}) { pasos++; history.pushState({ ruta: filtroRuta, pasos, ...extra }, ''); }
+history.replaceState({ ruta: [], pasos: 0 }, '');
+addEventListener('popstate', (e) => {
+  const st = e.state || { ruta: [], pasos: 0 };
+  pasos = st.pasos || 0;
+  $('#visor').classList.add('oculto');
+  if (!mismaRuta(st.ruta || [], filtroRuta)) elegirTema(st.ruta || [], false);
+});
+$('#btnAtras').onclick = () => {
+  if ($('#buscar').value) { $('#buscar').value = ''; buscar(); return; }
+  if (pasos > 0) history.back(); else elegirTema(filtroRuta.slice(0, -1));
+};
+function cerrarVisor() {
+  if (history.state?.visor) history.back(); else $('#visor').classList.add('oculto');
+}
+
+function elegirTema(ruta, guardar = true) {
+  const cambia = !mismaRuta(ruta, filtroRuta);
   filtroRuta = ruta;
+  if (guardar && cambia) recordar();
   for (let i = 1; i <= ruta.length; i++) abiertos.add(ruta.slice(0, i).join('\u0001'));
   pintarArbol();
   buscar();
@@ -240,6 +264,7 @@ function pintarMigas(q) {
   $('#migas').innerHTML = partes.map((p, i) => `<span data-nivel="${i}">${esc(p)}</span>`).join('<i>›</i>');
   const nd = `${resultado.length.toLocaleString('es-CR')} diseño${resultado.length === 1 ? '' : 's'}`;
   const nc = `${categorias.length} categoría${categorias.length === 1 ? '' : 's'}`;
+  $('#btnAtras').classList.toggle('oculto', !filtroRuta.length && !q);
   $('#conteo').textContent = q ? `${nd} encontrados`
     : !categorias.length ? nd
     : resultado.length ? `${nc} · ${nd} sueltos` : nc;
@@ -275,7 +300,7 @@ $('#grilla').addEventListener('error', (e) => {
 $('#grilla').addEventListener('click', (e) => {
   const t = e.target.closest('.tarjeta');
   if (!t) return;
-  if (e.target.closest('[data-ver]')) abrirVisor(+t.dataset.idx);
+  if (e.target.closest('[data-ver]')) { abrirVisor(+t.dataset.idx); recordar({ visor: true }); }
 });
 
 let tBuscar;
@@ -353,14 +378,15 @@ $('#visorCompartir').onclick = async () => {
 };
 document.addEventListener('keydown', (e) => {
   if ($('#visor').classList.contains('oculto')) return;
-  if (e.key === 'Escape') $('#visor').classList.add('oculto');
+  if (e.key === 'Escape') cerrarVisor();
   if (e.key === 'ArrowLeft' && visorIdx > 0) abrirVisor(visorIdx - 1);
   if (e.key === 'ArrowRight' && visorIdx < resultado.length - 1) abrirVisor(visorIdx + 1);
 });
 
 document.querySelectorAll('.modal').forEach((m) => m.addEventListener('click', (e) => {
-  if (e.target === m && m.id !== 'espera' && m.id !== 'aviso') m.classList.add('oculto');
-  if (e.target.closest('[data-cerrar]')) m.classList.add('oculto');
+  const cerrar = () => (m.id === 'visor' ? cerrarVisor() : m.classList.add('oculto'));
+  if (e.target === m && m.id !== 'espera' && m.id !== 'aviso') cerrar();
+  if (e.target.closest('[data-cerrar]')) cerrar();
 }));
 
 // ---------- Configuración ----------
