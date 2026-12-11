@@ -200,9 +200,11 @@ $('#vacio').addEventListener('click', (e) => { if (e.target.closest('[data-todos
 function pintarCategorias() {
   const caja = $('#categorias');
   const conDisenos = resultado.length > 0;
-  caja.className = !categorias.length ? 'oculto' : conDisenos ? 'cat-chips' : 'cat-grid';
+  const inicio = !filtroRuta.length; // en el inicio solo el nombre del tema, sin imagen ni conteo
+  caja.className = !categorias.length ? 'oculto' : conDisenos ? 'cat-chips' : inicio ? 'cat-grid cat-inicio' : 'cat-grid';
   caja.innerHTML = categorias.map(([nombre, n]) => {
     const cnt = n.total.toLocaleString('es-CR');
+    if (inicio && !conDisenos) return `<button class="cat-tile" data-cat="${esc(nombre)}"><span class="cat-nom">${esc(nombre)}</span></button>`;
     if (conDisenos) return `<button class="cat-chip" data-cat="${esc(nombre)}">${esc(nombre)} <span>${cnt}</span></button>`;
     return `<button class="cat-tile" data-cat="${esc(nombre)}">
         <span class="cat-img">${n.muestra ? `<img loading="lazy" src="${mini(n.muestra.id)}" alt="">` : ''}</span>
