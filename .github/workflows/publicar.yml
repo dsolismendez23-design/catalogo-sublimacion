@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 */4 * * *'   # cada 4 horas (6:00, 10:00 a. m., 2:00 p. m.… hora de Costa Rica); si una corrida falla, la siguiente lo corrige
+    # Cada hora, al minuto 23. GitHub atrasa o se salta muchas corridas programadas (sobre todo las que caen
+    # en punto, cuando tiene más carga); con "cada 4 horas en punto" llegó a pasar 10-15 horas sin actualizar.
+    - cron: '23 * * * *'
   workflow_dispatch:        # botón "Run workflow" para actualizar al momento
 
 permissions:
