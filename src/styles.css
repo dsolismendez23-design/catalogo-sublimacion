@@ -81,10 +81,7 @@ main { flex: 1; min-height: 0; }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
 .cat-tile { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; transition: box-shadow .15s, border-color .15s; }
 .cat-tile:hover { border-color: var(--pri); box-shadow: 0 4px 14px rgba(60, 30, 90, .12); }
-.cat-img { aspect-ratio: 4 / 3; background: #faf8fc; display: grid; place-items: center; overflow: hidden; }
-.cat-img img { width: 100%; height: 100%; object-fit: cover; }
 .cat-nom { padding: 9px 11px 0; font-weight: 700; font-size: 15px; color: var(--pri); }
-.cat-cnt { padding: 2px 11px 10px; font-size: 12px; color: var(--suave); }
 .cat-inicio .cat-tile { justify-content: center; align-items: center; text-align: center; min-height: 64px; padding: 14px 12px; }
 .cat-inicio .cat-nom { padding: 0; }
 .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

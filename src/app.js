@@ -196,28 +196,19 @@ function buscar() {
 }
 $('#vacio').addEventListener('click', (e) => { if (e.target.closest('[data-todos]')) elegirTema([]); });
 
-// Tarjetas grandes con imagen de muestra cuando el tema solo tiene categorías; botones arriba de los diseños si tiene ambos
+// Tarjetas solo con el nombre (sin imagen ni conteo) cuando el tema solo tiene categorías; botones arriba de los diseños si tiene ambos
 function pintarCategorias() {
   const caja = $('#categorias');
   const conDisenos = resultado.length > 0;
-  const inicio = !filtroRuta.length; // en el inicio solo el nombre del tema, sin imagen ni conteo
-  caja.className = !categorias.length ? 'oculto' : conDisenos ? 'cat-chips' : inicio ? 'cat-grid cat-inicio' : 'cat-grid';
-  caja.innerHTML = categorias.map(([nombre, n]) => {
-    const cnt = n.total.toLocaleString('es-CR');
-    if (inicio && !conDisenos) return `<button class="cat-tile" data-cat="${esc(nombre)}"><span class="cat-nom">${esc(nombre)}</span></button>`;
-    if (conDisenos) return `<button class="cat-chip" data-cat="${esc(nombre)}">${esc(nombre)} <span>${cnt}</span></button>`;
-    return `<button class="cat-tile" data-cat="${esc(nombre)}">
-        <span class="cat-img">${n.muestra ? `<img loading="lazy" src="${mini(n.muestra.id)}" alt="">` : ''}</span>
-        <span class="cat-nom">${esc(nombre)}</span>
-        <span class="cat-cnt">${cnt} diseño${n.total === 1 ? '' : 's'}${n.hijos.size ? ` · ${n.hijos.size} categoría${n.hijos.size === 1 ? '' : 's'}` : ''}</span>
-      </button>`;
-  }).join('');
+  caja.className = !categorias.length ? 'oculto' : conDisenos ? 'cat-chips' : 'cat-grid cat-inicio';
+  caja.innerHTML = categorias.map(([nombre, n]) => conDisenos
+    ? `<button class="cat-chip" data-cat="${esc(nombre)}">${esc(nombre)} <span>${n.total.toLocaleString('es-CR')}</span></button>`
+    : `<button class="cat-tile" data-cat="${esc(nombre)}"><span class="cat-nom">${esc(nombre)}</span></button>`).join('');
 }
 $('#categorias').addEventListener('click', (e) => {
   const b = e.target.closest('[data-cat]');
   if (b) elegirTema([...filtroRuta, b.dataset.cat]);
 });
-$('#categorias').addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 
 function pintarMigas(q) {
   const partes = ['Todos', ...filtroRuta];
