@@ -81,25 +81,32 @@ window.api.alProgreso((p) => {
 });
 
 // ---------- Árbol de temas ----------
+// Cada nodo: total (con subcarpetas), directos (diseños sueltos en esa carpeta) y muestra (un diseño para la portada)
 function construirArbol() {
-  const raiz = { hijos: new Map(), total: 0 };
+  const nuevo = () => ({ hijos: new Map(), total: 0, directos: 0, muestra: null });
+  const raiz = nuevo();
   for (const d of disenos) {
     let n = raiz;
     n.total++;
     for (const parte of d.ruta) {
-      if (!n.hijos.has(parte)) n.hijos.set(parte, { hijos: new Map(), total: 0 });
+      if (!n.hijos.has(parte)) n.hijos.set(parte, nuevo());
       n = n.hijos.get(parte);
       n.total++;
+      n.muestra = n.muestra || d;
     }
+    n.directos++;
   }
   return raiz;
 }
+let arbol = construirArbol();
+const nodoDe = (ruta) => ruta.reduce((n, parte) => n?.hijos.get(parte), arbol);
+const ordenNombres = (a, b) => a[0].localeCompare(b[0], 'es', { numeric: true });
 
 const abiertos = new Set();
 function pintarArbol() {
-  const raiz = construirArbol();
+  const raiz = arbol = construirArbol();
   const pinta = (nodo, ruta) => [...nodo.hijos.entries()]
-    .sort((a, b) => a[0].localeCompare(b[0], 'es', { numeric: true }))
+    .sort(ordenNombres)
     .map(([nombre, hijo]) => {
       const r = [...ruta, nombre];
       const clave = r.join('\u0001');
@@ -144,10 +151,19 @@ function elegirTema(ruta) {
 }
 
 // ---------- Búsqueda ----------
+// Sin texto de búsqueda, un tema con subcarpetas muestra primero sus categorías:
+//  - solo subcarpetas (ej. FLORES Y HOJAS TROPICALES) → tarjetas de categorías, sin diseños;
+//  - subcarpetas y diseños sueltos (ej. HOJAS TROPICALES) → categorías arriba y debajo sus diseños sueltos;
+//  - sin subcarpetas → los diseños.
+// Al buscar por código o palabra se muestran los diseños de todo el tema, como siempre.
+let categorias = []; // [[nombre, nodo]] del tema elegido
 function buscar() {
   const q = $('#buscar').value.trim();
   let lista = disenos;
   if (filtroRuta.length) lista = lista.filter((d) => filtroRuta.every((p, i) => d.ruta[i] === p));
+  const nodo = nodoDe(filtroRuta);
+  categorias = !q && nodo ? [...nodo.hijos.entries()].sort(ordenNombres) : [];
+  if (categorias.length) lista = lista.filter((d) => d.ruta.length === filtroRuta.length);
 
   if (q) {
     const codigos = q.split(/[\s,;]+/).filter(Boolean);
@@ -170,8 +186,9 @@ function buscar() {
   mostrados = 0;
   $('#grilla').innerHTML = '';
   $('.resultados').scrollTop = 0;
+  pintarCategorias();
   pintarMigas(q);
-  $('#vacio').classList.toggle('oculto', resultado.length > 0 || !disenos.length);
+  $('#vacio').classList.toggle('oculto', resultado.length > 0 || categorias.length > 0 || !disenos.length);
   $('#vacio').innerHTML = q
     ? `No hay diseños que coincidan con "${esc(q)}"${filtroRuta.length ? ' en este tema.<br><br><button class="sec" data-todos>Buscar en todos los temas</button>' : '.'}`
     : 'Este tema no tiene diseños.';
@@ -179,10 +196,35 @@ function buscar() {
 }
 $('#vacio').addEventListener('click', (e) => { if (e.target.closest('[data-todos]')) elegirTema([]); });
 
+// Tarjetas grandes con imagen de muestra cuando el tema solo tiene categorías; botones arriba de los diseños si tiene ambos
+function pintarCategorias() {
+  const caja = $('#categorias');
+  const conDisenos = resultado.length > 0;
+  caja.className = !categorias.length ? 'oculto' : conDisenos ? 'cat-chips' : 'cat-grid';
+  caja.innerHTML = categorias.map(([nombre, n]) => {
+    const cnt = n.total.toLocaleString('es-CR');
+    if (conDisenos) return `<button class="cat-chip" data-cat="${esc(nombre)}">${esc(nombre)} <span>${cnt}</span></button>`;
+    return `<button class="cat-tile" data-cat="${esc(nombre)}">
+        <span class="cat-img">${n.muestra ? `<img loading="lazy" src="${mini(n.muestra.id)}" alt="">` : ''}</span>
+        <span class="cat-nom">${esc(nombre)}</span>
+        <span class="cat-cnt">${cnt} diseño${n.total === 1 ? '' : 's'}${n.hijos.size ? ` · ${n.hijos.size} categoría${n.hijos.size === 1 ? '' : 's'}` : ''}</span>
+      </button>`;
+  }).join('');
+}
+$('#categorias').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]');
+  if (b) elegirTema([...filtroRuta, b.dataset.cat]);
+});
+$('#categorias').addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+
 function pintarMigas(q) {
   const partes = ['Todos', ...filtroRuta];
   $('#migas').innerHTML = partes.map((p, i) => `<span data-nivel="${i}">${esc(p)}</span>`).join('<i>›</i>');
-  $('#conteo').textContent = `${resultado.length.toLocaleString('es-CR')} diseño${resultado.length === 1 ? '' : 's'}${q ? ' encontrados' : ''}`;
+  const nd = `${resultado.length.toLocaleString('es-CR')} diseño${resultado.length === 1 ? '' : 's'}`;
+  const nc = `${categorias.length} categoría${categorias.length === 1 ? '' : 's'}`;
+  $('#conteo').textContent = q ? `${nd} encontrados`
+    : !categorias.length ? nd
+    : resultado.length ? `${nc} · ${nd} sueltos` : nc;
 }
 $('#migas').addEventListener('click', (e) => {
   const s = e.target.closest('[data-nivel]');

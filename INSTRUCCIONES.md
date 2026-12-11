@@ -3,8 +3,8 @@
 App **solo para consultar** el catálogo de diseños: búsqueda por código o por tema, vista ampliada y compartir un diseño por WhatsApp (solo la imagen con su código). No hace pedidos (desde la versión 2.0.0).
 
 ## Instalar en la computadora (Windows)
-Ejecute `dist\CatalogoSublimacion-Instalador-2.1.0.exe` (crea ícono en el Escritorio).
-También está `dist\CatalogoSublimacion-Portable-2.1.0.exe`, que se abre sin instalar (sirve para llevar en una memoria USB).
+Ejecute `dist\CatalogoSublimacion-Instalador-2.2.0.exe` (crea ícono en el Escritorio).
+También está `dist\CatalogoSublimacion-Portable-2.2.0.exe`, que se abre sin instalar (sirve para llevar en una memoria USB).
 
 ## Celulares iPhone y Android: enlace publicado (recomendado)
 **https://dsolismendez23-design.github.io/catalogo-sublimacion/**
@@ -43,6 +43,11 @@ Las miniaturas que ya se vieron quedan guardadas en la computadora y cargan más
 ## Consultar
 - **Por código**: escriba el número en el buscador (`5050`). Para ver varios a la vez, sepárelos con coma (`5050, 5052, 152`).
 - **Por tema**: elija el tema en la lista de la izquierda (en el celular, botón **☰ Temas**) o escriba la palabra (`navidad`, `mickey`, `almohadones`). Se pueden combinar: elija un tema y busque dentro de él.
+- **Navegar por categorías**: la pantalla de inicio muestra los temas como tarjetas. Al tocar un tema:
+  - si solo tiene categorías (ej. FLORES Y HOJAS TROPICALES → ALMOHADONES, FLORES, HOJAS TROPICALES), se ven esas categorías y no diseños;
+  - si tiene categorías y también diseños propios (ej. HOJAS TROPICALES), arriba salen las categorías (COLECCION 2025, COLECCION 2026) y debajo sus diseños;
+  - si no tiene categorías, se ven sus diseños.
+  Para volver, toque un nombre de la ruta de arriba (ej. *Todos › FLORES Y HOJAS TROPICALES*). Al buscar por código o palabra se ven directamente los diseños de todo el tema elegido.
 - Toque una imagen para verla grande. Con las flechas ‹ › pasa a la siguiente, y **Ver original** la abre en Drive.
 
 ## Compartir un diseño por WhatsApp

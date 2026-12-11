@@ -77,6 +77,18 @@ main { flex: 1; min-height: 0; }
 .tarjeta .cod { font-weight: 700; font-size: 15px; }
 .tarjeta .nom { font-size: 12px; }
 .tarjeta .ruta { font-size: 11px; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Categorías de un tema: tarjetas (solo categorías) o botones encima de los diseños sueltos */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.cat-tile { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; transition: box-shadow .15s, border-color .15s; }
+.cat-tile:hover { border-color: var(--pri); box-shadow: 0 4px 14px rgba(60, 30, 90, .12); }
+.cat-img { aspect-ratio: 4 / 3; background: #faf8fc; display: grid; place-items: center; overflow: hidden; }
+.cat-img img { width: 100%; height: 100%; object-fit: cover; }
+.cat-nom { padding: 9px 11px 0; font-weight: 700; font-size: 15px; color: var(--pri); }
+.cat-cnt { padding: 2px 11px 10px; font-size: 12px; color: var(--suave); }
+.cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cat-chip { background: var(--pri-claro); color: var(--pri); border: 1px solid var(--pri-claro); border-radius: 18px; padding: 7px 14px; font-weight: 600; }
+.cat-chip:hover { border-color: var(--pri); }
+.cat-chip span { font-weight: 400; font-size: 12px; opacity: .8; margin-left: 2px; }
 .vacio { text-align: center; color: var(--suave); padding: 50px 10px; }
 #centinela { height: 30px; }
 .progreso { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--suave); font-size: 12.5px; }
@@ -148,6 +160,8 @@ body.modo-web .solo-escritorio { display: none !important; }
   #migas { font-size: 14px; flex: 1; min-width: 0; }
   #conteo { font-size: 12.5px; flex-basis: 100%; }
   .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cat-nom { font-size: 14px; }
   .tarjeta .cod { font-size: 14px; }
 
   .visor-caja { width: 100vw; height: 100dvh; border-radius: 0; }
