@@ -30,6 +30,18 @@ const CABECERA_WEB = `
   <meta name="apple-mobile-web-app-title" content="Catálogo">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">`;
 
+// Service worker: siempre pide la versión nueva a internet; si no hay señal, abre la última copia guardada
+const SERVICE_WORKER = `const CACHE = 'catalogo-v1';
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(fetch(e.request)
+    .then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return r; })
+    .catch(() => caches.match(e.request)));
+});
+`;
+
 const MANIFIESTO = {
   name: 'Catálogo Sublimación',
   short_name: 'Catálogo',
@@ -70,6 +82,7 @@ function generarMovil(catalogo, archivoDestino, opciones = {}) {
   fs.writeFileSync(archivoDestino, html, 'utf-8');
   if (opciones.web) {
     fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), JSON.stringify(MANIFIESTO, null, 2), 'utf-8');
+    fs.writeFileSync(path.join(dir, 'sw.js'), SERVICE_WORKER, 'utf-8');
     for (const f of ['icono-180.png', 'icono-192.png', 'icono-512.png']) {
       fs.copyFileSync(path.join(__dirname, 'build', 'web', f), path.join(dir, f));
     }

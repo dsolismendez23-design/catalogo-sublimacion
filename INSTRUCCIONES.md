@@ -3,13 +3,14 @@
 App **solo para consultar** el catálogo de diseños: búsqueda por código o por tema, vista ampliada y compartir un diseño por WhatsApp (solo la imagen con su código). No hace pedidos (desde la versión 2.0.0).
 
 ## Instalar en la computadora (Windows)
-Ejecute `dist\CatalogoSublimacion-Instalador-2.2.2.exe` (crea ícono en el Escritorio).
-También está `dist\CatalogoSublimacion-Portable-2.2.2.exe`, que se abre sin instalar (sirve para llevar en una memoria USB).
+Ejecute `dist\CatalogoSublimacion-Instalador-2.3.0.exe` (crea ícono en el Escritorio).
+También está `dist\CatalogoSublimacion-Portable-2.3.0.exe`, que se abre sin instalar (sirve para llevar en una memoria USB).
 
 ## Celulares iPhone y Android: enlace publicado (recomendado)
 **https://dsolismendez23-design.github.io/catalogo-sublimacion/**
 
 - En la app de Windows: Configuración → **Copiar enlace**, y envíelo por WhatsApp a quien vaya a consultar el catálogo.
+- **Botón ⬇ Instalar** (arriba, junto al nombre): en Android abre la ventana para instalar la app; en iPhone muestra los pasos. Desaparece cuando la app ya está instalada.
 - **iPhone:** abrir el enlace en **Safari** → botón Compartir (cuadro con flecha) → **Agregar a pantalla de inicio**. Queda el ícono "Catálogo".
 - **Android:** abrir en **Chrome** → menú ⋮ → **Agregar a pantalla principal** (o **Instalar app**).
 - **Se actualiza solo**: cada 4 horas (6:00 y 10:00 a. m., 2:00 y 6:00 p. m., etc.) GitHub lee el Google Drive y publica los diseños nuevos. GitHub a veces atrasa estas corridas un par de horas. Para actualizar al momento: en https://github.com/dsolismendez23-design/catalogo-sublimacion/actions → *Publicar catálogo* → **Run workflow**.

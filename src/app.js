@@ -40,6 +40,31 @@ function preguntar(texto, { soloAviso = false, si = 'Aceptar' } = {}) {
 }
 const aviso = (texto) => preguntar(texto, { soloAviso: true });
 
+// ---------- Instalar la app (solo versión web) ----------
+// Android/Chrome: usa la ventana de instalación del navegador. iPhone no la tiene: se explican los pasos.
+if (WEB) {
+  const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const esIphone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let pedidoInstalar = null;
+  const boton = $('#instalar');
+  if (!instalada()) boton.classList.remove('oculto');
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; boton.classList.remove('oculto'); });
+  addEventListener('appinstalled', () => { boton.classList.add('oculto'); toast('App instalada'); });
+  boton.addEventListener('click', async () => {
+    if (pedidoInstalar) {
+      pedidoInstalar.prompt();
+      const { outcome } = await pedidoInstalar.userChoice;
+      pedidoInstalar = null;
+      if (outcome === 'accepted') boton.classList.add('oculto');
+      return;
+    }
+    aviso(esIphone
+      ? 'Para instalar en el iPhone:\n1. Abra esta página en Safari.\n2. Toque el botón Compartir ⬆️ (abajo).\n3. Elija "Agregar a pantalla de inicio" y luego "Agregar".'
+      : 'Para instalar:\n1. Toque el menú ⋮ del navegador (arriba a la derecha).\n2. Elija "Instalar app" o "Agregar a pantalla de inicio".');
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
 // ---------- Catálogo ----------
 function cargarCatalogo(cat) {
   disenos = (cat?.disenos || [])
